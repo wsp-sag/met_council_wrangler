@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "met-council-wrangler"
+version = "0.0.1"
+description = "Metropolitan Council Network Wrangler"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
+]
+dependencies = [
+    "cube-wrangler @ git+https://github.com/network-wrangler/cube_wrangler.git@feature/9-modernize-design-patterns",
+    "network-wrangler>=1.0b3",
+    "ranch-network-wrangler==0.0.1",
+    "geopandas",
+    "ipykernel",
+    "lark",
+    "numpy",
+    "pandas",
+    "partridge",
+    "projectcard",
+    "pyproj",
+    "pyyaml",
+    "scipy",
+    "shapely",
+]
+
+[project.optional-dependencies]
+docs = [
+    "json5",
+    "jsonschema",
+    "Markdown",
+    "markdown-it-py",
+    "mike",
+    "mkdocs",
+    "mkdocs-autorefs",
+    "mkdocs-awesome-pages-plugin",
+    "mkdocs-jupyter",
+    "mkdocs-material",
+    "mkdocs-material-extensions",
+    "mkdocstrings",
+    "mkdocstrings-python",
+    "mkdocs-table-reader-plugin",
+]
+
+[project.urls]
+Repository = "https://github.com/Metropolitan-Council/met_council_wrangler"
+
+[tool.setuptools]
+packages = ["met_council_wrangler"]
+include-package-data = true
