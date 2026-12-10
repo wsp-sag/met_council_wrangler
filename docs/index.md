@@ -35,25 +35,62 @@ Welcome to the Met Council Network Creation and Management site. The Council's n
 6. [Project Card Registry](https://github.com/Metropolitan-Council/project_card_registry). When coding projects in Cube against a base network that require creating a new node, Cube will use the next available node number. If two users are coding projects at the same time, the result will be project cards for separate projects that add the same node number to the base network. The Project Card Registry is a web-based database that automates the reconcillation of this conflict. Users can upload project cards after coding projects to the Registry. Python code will then update the numbers for new nodes if they are already in the Registry (and therefore already assigned to new projects). The Registry is also an excellent place to store, share, and manage project cards. 
 
 ## Installation
-[NOT YET IMPLEMENTED]
 
-The Met Council Wrangler package is available on PyPI. If you are managing multiple python versions, we suggest using [`virtualenv`](https://virtualenv.pypa.io/en/latest/) or [`conda`](https://conda.io/en/latest/) virtual environments. `conda` is the environment manager that is contained within both the Anaconda and mini-conda applications.
+Met Council Wrangler uses [uv](https://docs.astral.sh/uv/) to manage the Python version,
+virtual environment, and package dependencies. Python 3.10 or newer is required.
 
-An example installation using conda in the command line is as follows:
+### Install uv
 
-```bash
-conda config --add channels conda-forge
-conda create python=3.10 rtree geopandas osmnx -n your_environment_name
-conda activate your_environment_name
-pip install met_council_wrangler
+If uv is not installed, run the official installer in PowerShell:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-Installing the Met Council Wrangler package will also install the following packages:
+Verify the installation:
+
+```powershell
+uv --version
+```
+
+If PowerShell cannot find `uv`, restart the terminal. On macOS or Linux, follow the
+[official uv installation instructions](https://docs.astral.sh/uv/getting-started/installation/).
+
+### Create a uv project
+
+Create a uv project first if needed:
+
+```powershell
+mkdir met_council_wrangler_env
+cd met_council_wrangler_env
+uv init --python 3.10
+```
+
+### Install development work in editable mode
+
+Clone the repository, then add it to the uv project in editable mode:
+
+```powershell
+uv add --editable C:\path\to\met_council_wrangler --prerelease=allow
+```
+
+Use this option while the software is under development. Changes in the cloned repository are
+immediately available in the uv environment.
+
+### Install a published release from PyPI
+
+Once a release is available on PyPI, install it and its dependencies with one command:
+
+```powershell
+uv add met-council-wrangler --prerelease=allow
+```
+
+Either installation option also installs the Met Council Wrangler dependencies, including:
 
 * Network Wrangler
 * Project Card
 * Cube Wrangler
-* Plus numerous other packages that are dependencies of the above packages.
+* Additional dependencies required by these packages
 
 ## Typical Usage
 The following flowcharts and Jupyter notebooks illustrate typical uses cases of the Council's network tools.
