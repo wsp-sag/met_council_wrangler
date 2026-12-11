@@ -25,6 +25,62 @@ The repository contains the Python package `met_council_wrangler`, with Council-
 - `notebooks/`: Notebooks that illustrate project card creation and version workflows.
 - `tests/`: Unit tests.
 
+## Installation
+
+Met Council Wrangler uses [uv](https://docs.astral.sh/uv/) to manage the Python version,
+virtual environment, and package dependencies. Python 3.10 or newer is required.
+
+### Install uv
+
+If uv is not installed, run the official installer in PowerShell:
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Verify the installation with `uv --version`. If PowerShell cannot find uv, restart the
+terminal. On macOS or Linux, follow the
+[official uv installation instructions](https://docs.astral.sh/uv/getting-started/installation/).
+
+### User installation from an official release
+
+Once Met Council Wrangler is available as an official release on PyPI, create a uv project:
+
+```powershell
+mkdir met_council_wrangler_env
+cd met_council_wrangler_env
+uv init --python 3.10
+```
+
+Then install Met Council Wrangler and its dependencies with one command:
+
+```powershell
+uv add met-council-wrangler
+# if network-wrangler is a prerelease
+# uv add met-council-wrangler --prerelease=allow
+```
+
+### Developer installation from source
+
+To work on Met Council Wrangler, clone the repository and synchronize its locked
+environment:
+
+```powershell
+git clone https://github.com/Metropolitan-Council/met_council_wrangler.git
+cd C:\path\to\met_council_wrangler
+uv sync
+```
+
+The project and its dependencies are installed in the repository's `.venv`. Because the
+project is installed in editable mode, changes in the cloned source are immediately available.
+
+Either installation option also installs the Met Council Wrangler dependencies, including:
+
+* Network Wrangler
+* Project Card
+* Cube Wrangler
+* Additional dependencies required by these packages
+
 ## Typical Usage
 
 Flowcharts and notebooks in [docs/index.md](docs/index.md) illustrate the following typical use cases:

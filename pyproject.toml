@@ -18,7 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
 ]
 dependencies = [
-    "cube-wrangler @ git+https://github.com/network-wrangler/cube_wrangler.git@feature/9-modernize-design-patterns",
+    "cube-wrangler @ git+https://github.com/network-wrangler/cube_wrangler.git@main",
     "network-wrangler>=1.0b3",
     "ranch-network-wrangler==0.0.1",
     "geopandas",

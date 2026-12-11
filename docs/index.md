@@ -56,9 +56,9 @@ uv --version
 If PowerShell cannot find `uv`, restart the terminal. On macOS or Linux, follow the
 [official uv installation instructions](https://docs.astral.sh/uv/getting-started/installation/).
 
-### Create a uv project
+### User installation from an official release
 
-Create a uv project first if needed:
+Once Met Council Wrangler is available as an official release on PyPI, create a uv project:
 
 ```powershell
 mkdir met_council_wrangler_env
@@ -66,24 +66,27 @@ cd met_council_wrangler_env
 uv init --python 3.10
 ```
 
-### Install development work in editable mode
-
-Clone the repository, then add it to the uv project in editable mode:
+Then install Met Council Wrangler and its dependencies with one command:
 
 ```powershell
-uv add --editable C:\path\to\met_council_wrangler --prerelease=allow
+uv add met-council-wrangler
+# if network-wrangler is a prerelease
+# uv add met-council-wrangler --prerelease=allow
 ```
 
-Use this option while the software is under development. Changes in the cloned repository are
-immediately available in the uv environment.
+### Developer installation from source
 
-### Install a published release from PyPI
-
-Once a release is available on PyPI, install it and its dependencies with one command:
+To work on Met Council Wrangler, clone the repository and synchronize its locked
+environment:
 
 ```powershell
-uv add met-council-wrangler --prerelease=allow
+git clone https://github.com/Metropolitan-Council/met_council_wrangler.git
+cd C:\path\to\met_council_wrangler
+uv sync
 ```
+
+The project and its dependencies are installed in the repository's `.venv`. Because the
+project is installed in editable mode, changes in the cloned source are immediately available.
 
 Either installation option also installs the Met Council Wrangler dependencies, including:
 

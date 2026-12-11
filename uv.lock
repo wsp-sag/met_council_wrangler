@@ -483,7 +483,7 @@ wheels = [
 [[package]]
 name = "cube-wrangler"
 version = "0.2.1"
-source = { git = "https://github.com/network-wrangler/cube_wrangler.git?rev=feature%2F9-modernize-design-patterns#19ba53db02a5278ca1b26c2cec64beb3adbc2df9" }
+source = { git = "https://github.com/network-wrangler/cube_wrangler.git?rev=main#8524f117d7449a85d7bcd7e56700f2d1aabe92ed" }
 dependencies = [
     { name = "geopandas", version = "1.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "geopandas", version = "1.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -1400,7 +1400,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cube-wrangler", git = "https://github.com/network-wrangler/cube_wrangler.git?rev=feature%2F9-modernize-design-patterns" },
+    { name = "cube-wrangler", git = "https://github.com/network-wrangler/cube_wrangler.git?rev=main" },
     { name = "geopandas" },
     { name = "ipykernel" },
     { name = "json5", marker = "extra == 'docs'" },
